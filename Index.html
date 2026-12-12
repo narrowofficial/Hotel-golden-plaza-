@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Golden Plaza - Saharsa</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+
+    /* Background Image with Dark Layer */
+    body {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(15, 20, 30, 0.72), rgba(15, 20, 30, 0.82)),
+        url("https://www.sensiolighting.com/cdn/shop/articles/Blog_1_-_Hotel_Room_Lifestyle.png?v=1793884273&width=1500") center / cover fixed no-repeat;
+      color: #fff;
+      padding-bottom: 90px;
+    }
+
+    .wrap { max-width: 960px; margin: auto; padding: 20px 14px; }
+
+    /* Top Hotel Header */
+    .top-box {
+      text-align: center;
+      padding: 24px 16px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 215, 100, 0.45);
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+    .hotel-icon {
+      font-size: 36px;
+      color: #ffd55a;
+      margin-bottom: 8px;
+    }
+    .top-box h1 { font-size: 26px; color: #ffd55a; }
+    .top-box p { font-size: 14px; color: #eee; margin-top: 6px; }
+
+    /* 55 Review Boxes */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+    }
+    .box {
+      background: rgba(255, 255, 255, 0.94);
+      color: #1f2937;
+      padding: 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: 0.2s;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .box:hover { border-color: #eab308; transform: translateY(-2px); }
+    .box.copied { border-color: #16a34a; background: #dcfce7; }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: bold;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    /* Bottom Post on Google Button */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(15, 20, 30, 0.92);
+      padding: 12px;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .google-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1a73e8;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 26px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .google-btn:hover { background: #1558b0; }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <!-- Hotel Icon & Name -->
+    <div class="top-box">
+      <div class="hotel-icon"><i class="fa-solid fa-hotel"></i></div>
+      <h1>Hotel Golden Plaza</h1>
+      <p>Saharsa, Bihar — Koi bhi ek review select karein, copy karein aur Google par post karein</p>
+    </div>
+
+    <!-- 55 Boxes -->
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <!-- Post on Google Button -->
+  <div class="bottom-bar">
+    <a class="google-btn" target="_blank" rel="noopener noreferrer"
+       href="https://search.google.com/local/writereview?placeid=ChIJWZzDNes97jkR9me-acu_Nb8&utm_source=chatgpt.com">
+      <i class="fa-brands fa-google"></i> Post on Google
+    </a>
+  </div>
+
+  <script>
+    const reviews = [
+      "Hotel Golden Plaza is the best hotel in Saharsa with clean rooms and polite staff.",
+      "Best hotel near Saharsa railway station for a quick and comfortable stay.",
+      "Great budget hotel in Saharsa with neat rooms and friendly service.",
+      "Best hotel for family in Saharsa. Safe, clean, and peaceful environment.",
+      "Very good couple friendly hotel in Saharsa with smooth check-in.",
+      "One of the top hotels in Saharsa Bihar. Highly recommended.",
+      "Feels like a 3 star hotel in Saharsa with good comfort and service.",
+      "Convenient hotel near Saharsa bus stand with easy travel access.",
+      "Clean and cool AC room in Saharsa at a fair price.",
+      "Reliable business hotel in Saharsa for work trips.",
+      "Good hotel in Saharsa for a relaxing and hassle-free stay.",
+      "Best hotel near Saharsa junction for train travelers.",
+      "One of the affordable hotels in Saharsa with great value.",
+      "Safe unmarried couple hotel in Saharsa with cooperative staff.",
+      "Best hotel in Saharsa market area close to shops and food.",
+      "Easy hotel booking in Saharsa and quick check-in at Hotel Golden Plaza.",
+      "Nice hotel in Saharsa under 1500 with clean bedding.",
+      "Helpful hotel near Saharsa court for official visits.",
+      "Standout choice among hotels in Saharsa Bihar for hygiene.",
+      "Comfortable luxury hotel in Saharsa feel with warm hospitality.",
+      "Great hotel for stay in Saharsa with family or friends.",
+      "One of the good hotels in Saharsa with polite management.",
+      "Central hotel in Saharsa town with safe parking.",
+      "Best Saharsa hotel room price for room quality and cleanliness.",
+      "Budget-friendly cheap hotel in Saharsa without losing comfort.",
+      "Welcoming family hotel in Saharsa with clean washrooms.",
+      "Top hospitality at Hotel Golden Plaza, best hotel in Saharsa.",
+      "Just minutes away—great hotel near Saharsa railway station.",
+      "Smart budget hotel in Saharsa for short or long visits.",
+      "Respectful couple friendly hotel in Saharsa with privacy.",
+      "Spotless rooms make it one of the top hotels in Saharsa.",
+      "Quiet stay as a business hotel in Saharsa.",
+      "Easy access in the heart of Saharsa market.",
+      "Nice 3 star hotel in Saharsa experience at reasonable rates.",
+      "Courteous staff makes Hotel Golden Plaza the best hotel in Saharsa.",
+      "Handy hotel near Saharsa bus stand for daily commuters.",
+      "Chilled AC room in Saharsa with reliable power backup.",
+      "Safe stay for families—best hotel for family in Saharsa.",
+      "Repeat visit and still the best hotel in Saharsa Bihar.",
+      "Close to station—great hotel near Saharsa junction.",
+      "Value-for-money Saharsa hotel room price and clean linen.",
+      "Relaxing stay at this couple friendly hotel in Saharsa.",
+      "Fast check-in and smooth hotel booking in Saharsa.",
+      "Calm hotel near Saharsa court for peaceful rest.",
+      "Affordable hotels in Saharsa option with modern comfort.",
+      "Great group and family hotel for stay in Saharsa.",
+      "Clean rooms and good food among good hotels in Saharsa.",
+      "Prime spot in Saharsa town near main landmarks.",
+      "Good budget hotel in Saharsa under 1500 for travelers.",
+      "Work-friendly business hotel in Saharsa with helpful staff.",
+      "Five-star feel—truly the best hotel in Saharsa.",
+      "Easy to reach hotel near Saharsa railway station and bus stand.",
+      "Strong value among hotels in Saharsa Bihar.",
+      "Polite and safe unmarried couple hotel in Saharsa.",
+      "Highly recommended—Hotel Golden Plaza is the best hotel in Saharsa."
+    ];
+
+    const grid = document.getElementById("grid");
+
+    reviews.forEach((text, i) => {
+      const box = document.createElement("div");
+      box.className = "box";
+      box.innerHTML = `<span class="tag">Review #${i + 1}</span><div>${text}</div>`;
+
+      box.onclick = () => {
+        document.querySelectorAll(".box").forEach(b => b.classList.remove("copied"));
+        box.classList.add("copied");
+        navigator.clipboard?.writeText(text);
+        box.querySelector(".tag").textContent = `Review #${i + 1} • Copied!`;
+      };
+
+      grid.appendChild(box);
+    });
+  </script>
+</body>
+</html>
